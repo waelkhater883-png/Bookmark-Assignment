@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmarker</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./bootstrap-5.3.7-dist/bootstrap-5.3.7-dist/css/bootstrap-grid.min.css">
+    <link rel="stylesheet" href="./bootstrap-5.3.7-dist/bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js">
+    <link rel="stylesheet" href="./js/main.js">
+</head>
+<body>
+      <h1>Bookmarker</h1>
+      <h3>................................................................................................................................................................................................................</h3>
+  <h2 class="title-container">📑 Bookmark your favorite sites 📑</h2>
+
+  <div class="container">
+    <label>📌 Site Name</label>
+    <input type="text" id="siteName" placeholder="Bookmark Name">
+
+    <label>🔗 Site URL</label>
+    <input type="text" id="siteUrl" placeholder="Website URL">
+
+    <button id="submitBtn">Submit</button>
+
+    <table id="bookmarksTable">
+      <tr>
+        <th>Index</th>
+        <th>Website Name</th>
+        <th>Visit</th>
+        <th>Delete</th>
+      </tr>
+    </table>
+  </div>
+
+
+
+
+
+
+
+
+    <script>
+    let siteNameInput = document.getElementById("siteName");
+    let siteUrlInput = document.getElementById("siteUrl");
+    let submitBtn = document.getElementById("submitBtn");
+    let bookmarks = [];
+
+    // تحميل البيانات من LocalStorage
+    if (localStorage.getItem("bookmarks")) {
+      bookmarks = JSON.parse(localStorage.getItem("bookmarks"));
+      displayBookmarks();
+    }
+
+    submitBtn.addEventListener("click", function () {
+      let siteName = siteNameInput.value.trim();
+      let siteUrl = siteUrlInput.value.trim();
+
+      if (siteName === "" || siteUrl === "") {
+        alert("من فضلك أدخل اسم الموقع والرابط");
+        return;
+      }
+
+      if (!siteUrl.startsWith("http")) {
+        siteUrl = "https://" + siteUrl;
+      }
+
+      let bookmark = { name: siteName, url: siteUrl };
+      bookmarks.push(bookmark);
+      localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+
+      displayBookmarks();
+      clearInputs();
+    });
+
+    function displayBookmarks() {
+      let table = document.getElementById("bookmarksTable");
+      table.innerHTML = `
+        <tr>
+          <th>Index</th>
+          <th>Website Name</th>
+          <th>Visit</th>
+          <th>Delete</th>
+        </tr>
+      `;
+
+      for (let i = 0; i < bookmarks.length; i++) {
+        table.innerHTML += `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${bookmarks[i].name}</td>
+            <td><a class="btn-success" target="_blank" href="${bookmarks[i].url}">Visit</a></td>
+            <td><button onclick="deleteBookmark(${i})" class="btn-danger">Delete</button></td>
+          </tr>
+        `;
+      }
+    }
+
+    function deleteBookmark(index) {
+      bookmarks.splice(index, 1);
+      localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+      displayBookmarks();
+    }
+
+    function clearInputs() {
+      siteNameInput.value = "";
+      siteUrlInput.value = "";
+    }
+  </script>
+</body>
+</html>

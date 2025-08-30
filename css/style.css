@@ -1,0 +1,106 @@
+  body {
+      font-family: Arial, sans-serif;
+      background-color: #f8efe7;
+      margin: 0;
+      padding: 0;
+    }
+
+  
+h3{
+    margin-left: 80px;
+}
+  .title-container {
+  text-align: center; /* يخلي الكلام في النص */
+  margin: 20px 0;
+}
+
+h1 {
+  font-family: 'Courier New', monospace;
+  color: #333;
+  background: linear-gradient(transparent 60%, #d4f3c4 60%); /* هايلايت */
+  margin-top: 20px;
+  text-align: center;
+ 
+}
+
+h2 {
+  color: #333;
+margin-top: 20px;
+text-align: center;
+}
+
+    .container {
+      width: 80%;
+      margin: 20px auto;
+      background: #fcecd2;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+    }
+
+    button {
+      display: block;
+      margin: 0 auto 20px;
+      padding: 10px 20px;
+      background: #c24e2b;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #a03f22;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #fff;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      text-align: center;
+      padding: 10px;
+    }
+
+    th {
+      background: #f4f4f4;
+    }
+
+    .btn-success {
+      background: green;
+      color: #fff;
+      padding: 5px 10px;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .btn-danger {
+      background: red;
+      color: #fff;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-danger:hover {
+      background: darkred;
+    }
